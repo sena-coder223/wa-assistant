@@ -1,0 +1,27 @@
+{
+  "name": "Demo Aksesuar",
+  "type": "order",
+  "address": "Bakı, Yasamal rayonu (nümunə ünvan)",
+  "timezone": "Asia/Baku",
+  "working_hours": {
+    "mon": ["10:00", "19:00"],
+    "tue": ["10:00", "19:00"],
+    "wed": ["10:00", "19:00"],
+    "thu": ["10:00", "19:00"],
+    "fri": ["10:00", "19:00"],
+    "sat": ["10:00", "17:00"],
+    "sun": null
+  },
+  "customer_fields": ["name", "phone", "address"],
+  "delivery": { "fee": 4, "free_from": 60, "note": "Bakı daxili çatdırılma" },
+  "catalog": [
+    { "id": "qulaqciq", "name": "Simsiz qulaqcıq", "price": 35, "stock": 8 },
+    { "id": "adapter-20w", "name": "20W adapter", "price": 15, "stock": 12 },
+    { "id": "telefon-qabi", "name": "Silikon telefon qabı", "price": 10, "stock": 0 }
+  ],
+  "rules": ["Endirim, zəmanət və qaytarma tələblərini administratora ötür."],
+  "handoff_message": {
+    "az": "Müraciətinizi administratora ötürdüm, sizinlə əlaqə saxlayacaq.",
+    "ru": "Я передал ваше обращение администратору, с вами свяжутся."
+  }
+}

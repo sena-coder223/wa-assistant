@@ -1,0 +1,39 @@
+{
+  "name": "Demo Butik",
+  "type": "order",
+  "address": "Bakı, Nəsimi rayonu (nümunə ünvan)",
+  "timezone": "Asia/Baku",
+  "working_hours": {
+    "mon": ["10:00", "20:00"],
+    "tue": ["10:00", "20:00"],
+    "wed": ["10:00", "20:00"],
+    "thu": ["10:00", "20:00"],
+    "fri": ["10:00", "20:00"],
+    "sat": ["10:00", "20:00"],
+    "sun": ["11:00", "18:00"]
+  },
+  "customer_fields": ["name", "phone", "address"],
+  "delivery": { "fee": 5, "free_from": 100, "note": "Bakı daxili çatdırılma" },
+  "catalog": [
+    {
+      "id": "palto-yun", "name": "Yun palto", "price": 149,
+      "variants": [
+        { "size": "S", "color": "qara", "stock": 3 },
+        { "size": "M", "color": "qara", "stock": 2 }
+      ]
+    },
+    {
+      "id": "koynek-ketan", "name": "Kətan köynək", "price": 49,
+      "variants": [
+        { "size": "M", "color": "ağ", "stock": 6 },
+        { "size": "L", "color": "ağ", "stock": 0 },
+        { "size": "L", "color": "bej", "stock": 4 }
+      ]
+    }
+  ],
+  "rules": ["Endirim və qaytarma tələblərini administratora ötür."],
+  "handoff_message": {
+    "az": "Müraciətinizi administratora ötürdüm, sizinlə əlaqə saxlayacaq.",
+    "ru": "Я передал ваше обращение администратору, с вами свяжутся."
+  }
+}

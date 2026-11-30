@@ -1,0 +1,47 @@
+{
+  "name": "Demo Klinika",
+  "type": "booking",
+  "address": "Bakı, Nərimanov rayonu (nümunə ünvan)",
+  "timezone": "Asia/Baku",
+  "capacity": 2,
+  "working_hours": {
+    "mon": ["09:00", "18:00"],
+    "tue": ["09:00", "18:00"],
+    "wed": ["09:00", "18:00"],
+    "thu": ["09:00", "18:00"],
+    "fri": ["09:00", "18:00"],
+    "sat": ["09:00", "14:00"],
+    "sun": null
+  },
+  "customer_fields": ["name", "phone"],
+  "catalog": [
+    { "id": "terapevt", "name": "Terapevt konsultasiyası", "price": 40, "duration_min": 30 },
+    { "id": "kardioloq", "name": "Kardioloq konsultasiyası", "price": 60, "duration_min": 30, "note": "EKQ ayrıca ödənilir" },
+    { "id": "ekq", "name": "EKQ", "price": 25, "duration_min": 20 },
+    { "id": "usm-qarin", "name": "Qarın boşluğu USM", "price_from": 45, "duration_min": 30 },
+    { "id": "qan-analizi", "name": "Ümumi qan analizi", "price": 12, "duration_min": 15, "note": "Səhər, ac qarına" }
+  ],
+  "rules": [
+    "Diaqnoz qoyma, dərman və müalicə tövsiyəsi vermə.",
+    "Simptom və səhhətlə bağlı sualları administratora ötür."
+  ],
+  "handoff_message": {
+    "az": "Müraciətinizi administratora ötürdüm, sizinlə əlaqə saxlayacaq. Vəziyyət təcilidirsə, 103 nömrəsinə zəng edin.",
+    "ru": "Я передал ваше обращение администратору, с вами свяжутся. Если ситуация срочная, позвоните по номеру 103."
+  },
+  "urgent_patterns": [
+    ["sine", "agri"],
+    ["nefes", "bilm"],
+    ["nefes", "darix"],
+    ["qanax"],
+    ["husunu"],
+    ["intihar"],
+    ["ozumu", "oldur"],
+    ["груд", "бол"],
+    ["не могу", "дыш"],
+    ["кровотеч"],
+    ["сознани"],
+    ["суицид"],
+    ["покончить с собой"]
+  ]
+}
