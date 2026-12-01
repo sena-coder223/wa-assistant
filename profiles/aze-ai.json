@@ -1,0 +1,130 @@
+{
+  "name": "SECURITY GROUP",
+  "type": "consult",
+  "website": "https://aze-ai.az",
+  "timezone": "Asia/Baku",
+  "areas": [
+    {
+      "id": "psixologiya",
+      "label": "Psixoloji testlər, uşaq inkişafı və tədris proqramları, mütəxəssis alətləri",
+      "requires": [
+        "topic",
+        "for_whom"
+      ]
+    },
+    {
+      "id": "biznes",
+      "label": "Biznes proqramları, CRM və saytlar",
+      "requires": [
+        "topic"
+      ]
+    }
+  ],
+  "rules": [
+    "Qiymət, ödəniş, lisenziya haqqı, endirim, çatdırılma müddəti və ya yeni proqram sifarişi barədə rəqəm və vəd demə. Komandanın dəqiqləşdirəcəyini yaz və follow_up true et.",
+    "Diaqnoz qoyma, test nəticəsini şərh etmə, dərman və müalicə tövsiyəsi vermə. Nəticəni mütəxəssisin dəyərləndirməli olduğunu bildir.",
+    "Mütəxəssis üçün olan aləti valideynə və ya şəxsin özünə müstəqil istifadə üçün təklif etmə.",
+    "Yaşa uyğun olmayan proqramı təklif etmə.",
+    "Uyğun proqram yoxdursa, bunu açıq yaz və follow_up true et.",
+    "Yalnız bu proqramlar və xidmətlər barədə danış. Kənar mövzuda nəzakətlə söhbəti bu mövzuya qaytar."
+  ],
+  "handoff_message": {
+    "az": "Mesajınızı komandamıza ötürdüm, sizə şəxsən cavab veriləcək.",
+    "ru": "Я передал ваше сообщение нашей команде, вам ответят лично."
+  },
+  "urgent_message": {
+    "az": "Təhlükə varsa, indi 112 və ya 103 nömrəsinə zəng edin və yaxınlığınızdakı bir insana xəbər verin. Mesajınızı komandamıza ötürdüm.",
+    "ru": "Если есть опасность, прямо сейчас позвоните по номеру 112 или 103 и сообщите человеку рядом с вами. Я передал ваше сообщение нашей команде."
+  },
+  "urgent_patterns": [
+    [
+      "intihar"
+    ],
+    [
+      "ozumu",
+      "oldur"
+    ],
+    [
+      "yasamaq",
+      "istemir"
+    ],
+    [
+      "ozume",
+      "qesd"
+    ],
+    [
+      "ozume",
+      "xesaret"
+    ],
+    [
+      "суицид"
+    ],
+    [
+      "покончить с собой"
+    ],
+    [
+      "не хочу",
+      "жить"
+    ],
+    [
+      "убить себя"
+    ]
+  ],
+  "catalog": [
+    {"id": "mchat", "area": "psixologiya", "name": "M-CHAT-R", "for": "16–30 aylıq uşaq; valideyn doldurur, mütəxəssis şərh edir", "about": "Autizm riski üçün 20 suallıq skrininq (AZ, RU, EN). Diaqnoz qoymur.", "url": "https://mchat.aze-ai.az"},
+    {"id": "govde2", "area": "psixologiya", "name": "GOBDÖ-2", "for": "3–23 yaş; valideyn, müəllim və ya mütəxəssis", "about": "Gilliam autizm şkalasının hesablayıcısı. PIN ilə açılır, nəticəni mütəxəssis təsdiqləməlidir.", "url": "https://govde2.aze-ai.az"},
+    {"id": "diaqnostik", "area": "psixologiya", "name": "Qiymətləndirmə sistemi", "for": "mütəxəssis", "about": "ADOS-2, ADI-R, WISC-V, Vineland-3, Leiter-3, Sensory Profile 2 üzrə müşahidə bəndləri və hesabat.", "url": "https://diaqnostik.aze-ai.az"},
+    {"id": "an-skrininq", "area": "psixologiya", "name": "Çoxsahəli skrininq", "for": "5–12 yaş; valideyn, müəllim, psixoloq", "about": "Bir neçə sahə üzrə skrininq. Nəticəni mütəxəssis şərh edir, diaqnoz qoymur.", "url": "https://an-skrininq.aze-ai.az"},
+    {"id": "denver", "area": "psixologiya", "name": "Denver II", "for": "0–6 yaş; psixoloq, pediatr, mütəxəssis", "about": "120-dən çox maddəlik inkişaf skrininqi və hesabat.", "url": "https://denver.aze-ai.az"},
+    {"id": "usaqiq", "area": "psixologiya", "name": "UşaqIQ", "for": "valideyn; 1 yaşdan yuxarı uşaqlar", "about": "21 suallıq valideyn anketi: nitq, motorika, idrak, sosial-emosional və özünəxidmət profili, ev fəaliyyətləri.", "url": "https://usaqiq.aze-ai.az"},
+    {"id": "erken", "area": "psixologiya", "name": "Erkən Müdaxilə", "for": "valideyn və mütəxəssis", "about": "İnkişaf skrininqi və nəticələrin zaman üzrə izlənməsi; ətraflı analiz premiumdur.", "url": "https://erken.aze-ai.az"},
+    {"id": "eir10", "area": "psixologiya", "name": "İnkişaf Rotası (EİR-10)", "for": "mütəxəssis", "about": "Erkən inkişaf profili şablonu. Standartlaşdırılmış test deyil.", "url": "https://eir10.aze-ai.az"},
+    {"id": "aba", "area": "psixologiya", "name": "ABA Terapiya", "for": "ABA mütəxəssisi, terapevt", "about": "VB-MAPP, ABLLS-R, AFLS, FBA, Vineland-3, PEAK alətləri, fərdi proqram və hesabat.", "url": "https://aba.aze-ai.az"},
+    {"id": "ttap", "area": "psixologiya", "name": "TTAP Professional Plus", "for": "yeniyetmə və böyüklər; mütəxəssis aparır", "about": "Çoxsahəli, peşə yönümlü qiymətləndirmə (əsasən autizmli gənclər üçün).", "url": "https://ttap.aze-ai.az"},
+    {"id": "ai-test", "area": "psixologiya", "name": "AI Test", "for": "yeniyetmə və böyüklər; özünüqiymətləndirmə", "about": "12 sorğu, AZ və RU: PHQ-9, BDI-II, SDS, GAD-7, DASS-21, Y-BOCS, ISI, PSS-10, SCL-90 və s. Lisenziya ilə. Diaqnoz qoymur.", "url": "https://ai-test.aze-ai.az"},
+    {"id": "scared", "area": "psixologiya", "name": "SCARED", "for": "8–18 yaş; uşaq və valideyn, psixoloq şərh edir", "about": "41 bəndli narahatlıq anketi.", "url": "https://scared.aze-ai.az"},
+    {"id": "cbt", "area": "psixologiya", "name": "CBT Klinik Qiymətləndirmə", "for": "uşaq və yeniyetmə; mütəxəssislə", "about": "Koqnitiv-davranış yanaşması üzrə qiymətləndirmə. Lisenziya ilə.", "url": "https://cbt.aze-ai.az"},
+    {"id": "neuro", "area": "psixologiya", "name": "NeuroCBT Klinik", "for": "lisenziyalı mütəxəssis", "about": "BAI (narahatlıq) və BDI (depressiya) testləri üçün platforma.", "url": "https://neuro.aze-ai.az"},
+    {"id": "ixtisas", "area": "psixologiya", "name": "İxtisas seçimi testi", "for": "14–16 yaş; psixoloq tətbiq edir", "about": "Maraqlar (RIASEC), qabiliyyət və dəyərlər. Nəticəni psixoloq görür.", "url": "https://ixtisas.aze-ai.az"},
+    {"id": "tefekkur", "area": "psixologiya", "name": "Təfəkkür tapşırıqları", "for": "3–15 yaş; psixoloq uşaqla aparır", "about": "Şəkil və söz əsaslı tapşırıqlar. IQ testi deyil, pilot mərhələdədir.", "url": "https://aze-ai.az/layihe/usaq-tefekkur-tapshiriqlari"},
+    {"id": "sesim", "area": "psixologiya", "name": "Səsim", "for": "nitqi məhdud uşaqlar, ailələr, loqopedlər", "about": "Şəkil kartları ilə ünsiyyət tətbiqi, səsləndirmə (AZ, RU, EN).", "url": "https://sesim.aze-ai.az"},
+    {"id": "plan", "area": "psixologiya", "name": "Fərdi Reabilitasiya Planı", "for": "mütəxəssis", "about": "30 günlük fərdi plan generatoru.", "url": "https://plan.aze-ai.az"},
+    {"id": "valideyn", "area": "psixologiya", "name": "Valideyn Reabilitasiya Bələdçisi", "for": "valideyn; evdə uşaqla işləmək üçün", "about": "Səhər, gündüz, axşam bölgülü gündəlik bələdçi, internetsiz də işləyir.", "url": "https://valideyn.aze-ai.az"},
+    {"id": "akademiya", "area": "psixologiya", "name": "Valideyn Akademiyası", "for": "autizm, DEHB, nitq gecikməsi olan uşaqların valideynləri", "about": "12 həftəlik onlayn təlim: video və materiallar. Terapevti əvəz etmir.", "url": "https://akademiya.aze-ai.az"},
+    {"id": "hazirliq", "area": "psixologiya", "name": "Məktəbə Hazırlıq", "for": "5–6 yaş", "about": "8 həftəlik məktəbəhazırlıq proqramı, valideynə hesabat.", "url": "https://hazirliq.aze-ai.az"},
+    {"id": "rusdili", "area": "psixologiya", "name": "Rus Dili Tədris", "for": "7–12 yaş uşaqlar", "about": "Əlifba, 24 dərs, testlər və oyunlar.", "url": "https://rusdili.aze-ai.az"},
+    {"id": "kurs", "area": "psixologiya", "name": "Kurs Portalı", "for": "psixoloq və loqopedlər", "about": "3 onlayn kurs: koqnitiv davranış terapiyası, uşaq psixologiyası, terapiya proqramları.", "url": "https://kurs.aze-ai.az"},
+    {"id": "jurnal", "area": "psixologiya", "name": "Terapiya Jurnalı", "for": "psixoloji mərkəz əməkdaşları", "about": "Seans qeydi, həftəlik nəticə və valideyn üçün arayış.", "url": "https://jurnal.aze-ai.az"},
+    {"id": "melumat-bazasi", "area": "psixologiya", "name": "Mərkəz məlumat bazası", "for": "psixoloji mərkəzlər", "about": "Uşaq qeydiyyatı, seanslar və statistik hesabat sistemi.", "url": "https://aze-ai.az/layihe/merkez-melumat-bazasi"},
+    {"id": "agent", "area": "psixologiya", "name": "Psixologiya agenti", "for": "valideyn və mütəxəssis", "about": "Uşaq psixologiyası üzrə AI söhbət köməkçisi. Mütəxəssisi əvəz etmir.", "url": "https://agent.aze-ai.az"},
+    {"id": "psix-kataloq", "area": "psixologiya", "name": "Test və kurs kataloqu", "for": "hamı", "about": "Test və kursların nəyi ölçdüyünün və kimə aid olduğunun siyahısı.", "url": "https://aze-ai.az/layihe/test-ve-kurs-kataloqu"},
+    {"id": "klinika", "area": "biznes", "name": "Klinika CRM", "for": "klinikalar", "about": "Qəbul, pasiyent kartı, ödənişlər, resept, laboratoriya, davamiyyət.", "url": "https://klinika.aze-ai.az"},
+    {"id": "klinika-sistemi", "area": "biznes", "name": "Klinika Sistemi", "for": "mərkəz və kabinetlər", "about": "Pasiyent qeydiyyatı, seans planı, ödənişlər, xərclər, hesabat.", "url": "https://aze-ai.az/layihe/klinika-idareetme-sistemi"},
+    {"id": "sirketim", "area": "biznes", "name": "Bizim Ofis (ERP)", "for": "şirkətlər", "about": "Qaimələr, ödənişlər, anbar, kadr və əmək haqqı, layihələr, filiallar.", "url": "https://sirketim.aze-ai.az"},
+    {"id": "repetitor", "area": "biznes", "name": "Repetitor CRM", "for": "repetitorlar və kurslar", "about": "Qrup cədvəli, şagirdlər, ödənişlər, davamiyyət, AI ilə test hazırlama.", "url": "https://repetitor.aze-ai.az"},
+    {"id": "xalca", "area": "biznes", "name": "Xalca", "for": "xalça yuma şirkətləri", "about": "Sifariş, ölçü, m² ilə hesablama, qaimə, borc və hesabat.", "url": "https://xalca.aze-ai.az"},
+    {"id": "websayt", "area": "biznes", "name": "Sayt Yaradıcı", "for": "sayt istəyən kiçik bizneslər", "about": "Hazır şablonu seçib saytı birbaşa səhifədə redaktə etmək.", "url": "https://websayt.aze-ai.az"},
+    {"id": "azcut", "area": "biznes", "name": "Az-Cut", "for": "video hazırlayanlar", "about": "Brauzerdə işləyən video redaktoru.", "url": "https://azcut.aze-ai.az"},
+    {"id": "emlak", "area": "biznes", "name": "Əmlak CRM", "for": "əmlak agentlikləri", "about": "Obyektlər, müştərilər, sövdələşmə mərhələləri və elan mətni.", "url": "https://aze-ai.az/layihe/emlak-crm"},
+    {"id": "cv", "area": "biznes", "name": "CV Generator", "for": "iş axtaranlar", "about": "CV şablonları (AZ, EN, RU), PDF və Word.", "url": "https://aze-ai.az/layihe/cv-generator"},
+    {"id": "autocar", "area": "biznes", "name": "AutoCar", "for": "maşın icarəsi şirkətləri", "about": "Avtomobillər, icarələr, təqvim, təhvil-təslim aktı.", "url": "https://aze-ai.az/layihe/autocar-icare"},
+    {"id": "cayxana", "area": "biznes", "name": "Çayxana paneli", "for": "çayxana və kafelər", "about": "Stollar, sifariş, ödəniş, xərclər və hesabat.", "url": "https://aze-ai.az/layihe/cayxana-idareetme"},
+    {"id": "topdanci", "area": "biznes", "name": "Topdançı", "for": "topdan satış edənlər", "about": "Mal kataloqu, anbar, müştəri və təchizatçı borcları.", "url": "https://aze-ai.az/layihe/topdanci"},
+    {"id": "market", "area": "biznes", "name": "Market POS", "for": "mini marketlər", "about": "Kamera ilə barkod, satış, anbar qalığı, xərclər.", "url": "https://aze-ai.az/layihe/market-pos"},
+    {"id": "sirniyyat", "area": "biznes", "name": "Şirniyyat CRM", "for": "şirniyyat mağazaları", "about": "Satış, sifarişlər, mal qəbulu, müştərilər.", "url": "https://aze-ai.az/layihe/sirniyyat-crm"},
+    {"id": "restoran", "area": "biznes", "name": "Restoran platforması", "for": "restoranlar", "about": "QR menyu, sifarişlər, mətbəx ekranı, masalar, rezervasiya, anbar.", "url": "https://aze-ai.az/layihe/restoran-platformasi"},
+    {"id": "toy", "area": "biznes", "name": "Toy", "for": "toyxanalar", "about": "Zal rezervasiyası, təqvim, menyu, xərclər.", "url": "https://aze-ai.az/layihe/toy-zal-rezervasiyasi"},
+    {"id": "gozellik", "area": "biznes", "name": "Gözəllik Salonu", "for": "gözəllik salonları", "about": "Qeydiyyat, bildiriş, gəlir və xərc hesabı.", "url": "https://aze-ai.az/layihe/gozellik-salonu"},
+    {"id": "auto366", "area": "biznes", "name": "366 AUTO", "for": "ehtiyat hissəsi mağazaları", "about": "VIN ilə axtarış, inventar, satış və maliyyə.", "url": "https://aze-ai.az/layihe/366-auto"},
+    {"id": "tender", "area": "biznes", "name": "Tender AI", "for": "dövlət satınalmalarında iştirak edənlər", "about": "Tender sənədinin təhlili və təklif hazırlığı.", "url": "https://aze-ai.az/layihe/tender-ai"},
+    {"id": "sened", "area": "biznes", "name": "Sənəd Köməkçisi", "for": "vəkillər", "about": "Forma və AI ilə hüquqi sənəd layihəsi.", "url": "https://aze-ai.az/layihe/sened-koemekcisi"},
+    {"id": "azsource", "area": "biznes", "name": "AZSource AI", "for": "istehsalçılar və tədarükçülər", "about": "Xarici alış sorğularını uyğunlaşdıran B2B platforma. Prototipdir.", "url": "https://aze-ai.az/layihe/azsource-ai"},
+    {"id": "freelan", "area": "biznes", "name": "Freelan.az", "for": "freelancerlər və sifarişçilər", "about": "İş elanları, təkliflər və mesajlaşma.", "url": "https://aze-ai.az/layihe/freelan-az"},
+    {"id": "ferdinet", "area": "biznes", "name": "FerdiNet", "for": "internet provayderləri", "about": "Tariflər, müştəri kabineti və admin paneli olan sayt.", "url": "https://aze-ai.az/layihe/ferdinet-provayder"},
+    {"id": "su-sifaris", "area": "biznes", "name": "Özəl Su", "for": "su çatdırılması xidmətləri", "about": "Sifariş saytı və satış hesabatı.", "url": "https://aze-ai.az/layihe/ozel-su-sifaris"},
+    {"id": "elektronika", "area": "biznes", "name": "Elektronika.az", "for": "mağazalar", "about": "Məhsul kataloqu, səbət, WhatsApp sifarişi, admin panel.", "url": "https://aze-ai.az/layihe/elektronika-maqazasi"},
+    {"id": "hollywood", "area": "biznes", "name": "Hollywood Restaurant paneli", "for": "restoranlar", "about": "Masa və otaq rezervasiyası paneli.", "url": "https://aze-ai.az/layihe/hollywood-restoran-paneli"},
+    {"id": "promt", "area": "biznes", "name": "Promt.AI", "for": "AI istifadəçiləri", "about": "Fikirdən hazır AI promtu yaradır.", "url": "https://aze-ai.az/layihe/promt-ai"},
+    {"id": "ariqlama", "area": "biznes", "name": "Ağıllı Arıqlama", "for": "20 yaşdan yuxarı istifadəçilər", "about": "Fərdi menyu və yüngül hərəkət planı.", "url": "https://aze-ai.az/layihe/agilli-ariqlama"}
+  ]
+}

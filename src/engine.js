@@ -1,4 +1,5 @@
 import { buildSystemPrompt } from './prompt.js';
+import { advise, withLinks } from './consult.js';
 import { checkBooking, checkCustomer, checkOrder, unknownPrices } from './validate.js';
 import { summarize, textFor } from './messages.js';
 import { confirmationIntent, isUrgent } from './text.js';
@@ -30,7 +31,8 @@ export function createEngine({ profile, store, llm, now = Date.now }) {
     state.pending = null;
     state.mutedUntil = timestamp + MUTE_TTL;
     await store.logEvent({ type: 'handoff', customerId, reason, timestamp });
-    return { reply: profile.handoff_message[lang] ?? profile.handoff_message.az, handoff: reason };
+    const message = (reason === 'urgent' && profile.urgent_message) || profile.handoff_message;
+    return { reply: message[lang] ?? message.az, handoff: reason };
   }
 
   function commit(customerId, state, timestamp) {
@@ -109,18 +111,28 @@ export function createEngine({ profile, store, llm, now = Date.now }) {
     const lang = /\p{Script=Cyrillic}/u.test(text) ? 'ru' : 'az';
     let result;
     try {
-      result = await consult(state, text, timestamp);
+      result =
+        kind === 'consult' ? await advise(profile, llm, state, text) : await consult(state, text, timestamp);
     } catch (error) {
       console.error('AI step failed:', error.message);
       return handoff(customerId, state, lang, 'ai_error', timestamp);
     }
     if (result.failed) return handoff(customerId, state, lang, 'invalid_answer', timestamp);
 
-    const { output, proposal } = result;
+    const { output, proposal, areaId } = result;
     await store.logEvent({ type: 'category', customerId, category: output.category, timestamp });
     if (output.handoff) {
       const reason = output.category === 'complaint' ? 'complaint' : 'requested';
       return handoff(customerId, state, output.lang, reason, timestamp);
+    }
+    if (kind === 'consult') {
+      state.area = areaId;
+      if (output.followUp) await store.logEvent({ type: 'follow_up', customerId, timestamp });
+      return {
+        reply: withLinks(profile, areaId, output),
+        followUp: output.followUp,
+        memo: { reply: output.reply, area: areaId, need: output.need, suggest: output.suggest },
+      };
     }
     if (proposal) {
       state.pending = { raw: proposal.raw, lang: output.lang, expiresAt: timestamp + PENDING_TTL };
@@ -140,12 +152,12 @@ export function createEngine({ profile, store, llm, now = Date.now }) {
         state.recent.push(timestamp);
         await store.logEvent({ type: 'incoming', customerId, timestamp });
 
-        const result = await respond(customerId, state, text, timestamp);
+        const { memo, ...result } = await respond(customerId, state, text, timestamp);
         if (result.reply) {
           state.history = [
             ...state.history,
             { role: 'user', content: text },
-            { role: 'assistant', content: JSON.stringify({ reply: result.reply }) },
+            { role: 'assistant', content: JSON.stringify(memo ?? { reply: result.reply }) },
           ].slice(-HISTORY_LIMIT);
         }
         await store.saveCustomer(customerId, state);

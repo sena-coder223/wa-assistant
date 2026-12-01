@@ -12,7 +12,7 @@ export async function buildReport(profile, store, timestamp) {
     incoming
       .filter((e) => {
         const local = localParts(e.timestamp, profile.timezone);
-        const hours = profile.working_hours[local.weekday];
+        const hours = profile.working_hours?.[local.weekday];
         return !hours || local.minutes < toMinutes(hours[0]) || local.minutes >= toMinutes(hours[1]);
       })
       .map((e) => e.customerId),
@@ -21,11 +21,13 @@ export async function buildReport(profile, store, timestamp) {
   const lines = [
     `${profile.name}: ${date} hesabatı`,
     `Yazan müştəri: ${new Set(incoming.map((e) => e.customerId)).size}`,
-    `İş saatından kənar yazan: ${outsideHours.size}`,
+    ...(profile.working_hours ? [`İş saatından kənar yazan: ${outsideHours.size}`] : []),
     `Administratora ötürülən: ${handoffs.length}`,
     `Şikayət: ${handoffs.filter((e) => e.reason === 'complaint').length}`,
     `Təcili: ${handoffs.filter((e) => e.reason === 'urgent').length}`,
-    `Yeni ${profile.type === 'booking' ? 'qeydiyyat' : 'sifariş'}: ${records.length}`,
+    profile.type === 'consult'
+      ? `Cavabınızı gözləyən sual: ${events.filter((e) => e.type === 'follow_up').length}`
+      : `Yeni ${profile.type === 'booking' ? 'qeydiyyat' : 'sifariş'}: ${records.length}`,
   ];
   for (const r of records) {
     const detail =

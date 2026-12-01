@@ -12,6 +12,10 @@ export function parseModelOutput(content) {
     category: CATEGORIES.has(data.category) ? data.category : 'other',
     handoff: data.handoff,
     proposal: data.proposal && typeof data.proposal === 'object' ? data.proposal : null,
+    followUp: data.follow_up === true,
+    area: typeof data.area === 'string' ? data.area : null,
+    need: data.need && typeof data.need === 'object' ? data.need : {},
+    suggest: Array.isArray(data.suggest) ? data.suggest.filter((id) => typeof id === 'string') : [],
   };
 }
 
