@@ -6,6 +6,8 @@ export function createMemoryStore() {
   const customers = new Map();
   const records = [];
   const events = [];
+  const ownerHolds = new Map();
+  const sent = new Set();
 
   return {
     async claimMessage(id) {
@@ -34,6 +36,24 @@ export function createMemoryStore() {
     },
     async listEvents() {
       return [...events];
+    },
+    async holdForOwner(id, ttlMs, now = Date.now()) {
+      ownerHolds.set(id, now + ttlMs);
+    },
+    async isOwnerActive(id, now = Date.now()) {
+      return (ownerHolds.get(id) ?? 0) > now;
+    },
+    async releaseOwner(id) {
+      ownerHolds.delete(id);
+    },
+    async rememberSent(keys) {
+      for (const key of keys) {
+        sent.add(key);
+        if (sent.size > MAX_MESSAGE_IDS) sent.delete(sent.values().next().value);
+      }
+    },
+    async wasSent(keys) {
+      return keys.some((key) => sent.has(key));
     },
   };
 }

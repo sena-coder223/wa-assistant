@@ -11,6 +11,11 @@ export const digits = (value) => String(value ?? '').replace(/\D/g, '');
 
 export const mask = (number) => `***${digits(number).slice(-4)}`;
 
+export function internationalNumber(value) {
+  const number = digits(value);
+  return /^0\d{9}$/.test(number) ? `994${number.slice(1)}` : number;
+}
+
 export function normalizePhone(value) {
   const compact = String(value ?? '').replace(/[\s()-]/g, '');
   const match = compact.match(/^(?:\+?994|0)(\d{9})$/);
